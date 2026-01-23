@@ -24,5 +24,22 @@ def home_view(request):
         'page_title': 'How to Poland - twoje Możliwości',
     }
 
-    return render(request, '../templates/home.html', context)
+from django.shortcuts import render
+from .models import Initiative
 
+def home_view(request):
+    featured = Initiative.objects.filter(is_featured=True)[:3]
+    items = Initiative.objects.all()
+    
+    sort = request.GET.get('sort')
+    if sort == 'nowe':
+        items = items.order_by('-created_at')
+    elif sort == 'popularne':
+        items = items.order_by('-likes')
+    elif sort == 'kategoria':
+        items = items.order_by('category')
+
+    return render(request, 'home.html', {
+        'featured': featured,
+        'items': items
+    })
