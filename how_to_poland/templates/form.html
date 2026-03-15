@@ -1,0 +1,10 @@
+<h2>Dodaj nową inicjatywę</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+    
+    <button type="submit" class="btn btn-success">Zapisz wydarzenie</button>
+    <a href="{% url 'initiative_list' %}">Anuluj</a>
+</form>

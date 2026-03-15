@@ -1,31 +1,8 @@
-from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView
 from .models import Initiative
-
-# Create your views here.
-
-
-def home_view(request):
-    featured_initiatives = Initiative.objects.filter(
-        is_featured=True
-    ).order_by('-created_at')[:5]
-
-    recommended_contests = Initiative.objects.filter(
-        category="KONKURS"
-    ).order_by('-created_at')[:5]
-
-    local_opportunities = Initiative.objects.filter(
-        category="KONKURS"
-    ).order_by('-created_at')[:5]
-
-    context = {
-        'featured_initiatives': featured_initiatives,
-        'recommended_contests': recommended_contests,
-        'local_opportunities': local_opportunities,
-        'page_title': 'How to Poland - twoje Możliwości',
-    }
-
-from django.shortcuts import render
-from .models import Initiative
+from .forms import InitiativeForm
+from django.shortcuts import render, redirect
 
 def home_view(request):
     featured = Initiative.objects.filter(is_featured=True)[:3]
@@ -43,3 +20,38 @@ def home_view(request):
         'featured': featured,
         'items': items
     })
+
+def initiative_list(request):
+    sort = request.GET.get('sort')
+    
+    items = Initiative.objects.all()
+
+    if sort == 'popularne':
+        items = items.order_by('-likes')
+    elif sort == 'nowe':
+        items = items.order_by('-created_at')
+    elif sort == 'kategoria':
+        items = items.order_by('category')
+
+    featured = Initiative.objects.filter(is_featured=True)[:3] 
+
+    return render(request, 'initiatives/initiative_list.html', {
+        'items': items,
+        'featured': featured
+    })
+
+def initiative_add(request):
+    if request.method == 'POST':
+        form = InitiativeForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('initiative_list')  
+    else:
+        form = InitiativeForm()
+    
+    return render(request, 'initiatives/form.html', {'form': form})
+from django.shortcuts import get_object_or_404
+
+def initiative_detail(request, pk):
+    initiative = get_object_or_404(Initiative, pk=pk)
+    return render(request, 'initiatives/detail.html', {'initiative': initiative})
