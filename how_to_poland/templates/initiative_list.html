@@ -3,12 +3,18 @@
 {% block title %}Inicjatywy - How To Poland{% endblock %}
 
 {% block content %}
+    <div style="text-align: right; padding: 10px 20px; border-bottom: 1px solid #eee;">
+        <a href="{% url 'favorites_list' %}" style="color: #007bff; text-decoration: none; font-weight: bold;">
+            Moje Ulubione ({{ favorites|length }})
+        </a>
+    </div>
+
     <section>
         <h2>Inicjatywy tygodnia:</h2>
         <div class="grid">
             {% for item in featured %}
-                <div class="class">
-                    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" style="width: 150px;">{% endif %}
+                <div class="featured-item">
+                    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.get_category_display }}</p>
                     <a href="{% url 'initiative_detail' item.id %}">Zobacz więcej</a>
@@ -24,7 +30,17 @@
     <section>
         <h2>Wszystkie inicjatywy:</h2>
         
-        <div class="filter-icon" onclick="toggleFilters()" style="cursor: pointer; background: #eee; display: inline-block; padding: 5px;">
+        <div class="search-container">
+            <form method="GET" class="search-form">
+                <input type="text" name="search" placeholder="Szukaj inicjatyw..." value="{{ search }}" class="search-input">
+                <button type="submit" class="search-btn">Szukaj</button>
+                {% if search %}
+                    <a href="?" class="clear-btn">Wyczyść</a>
+                {% endif %}
+            </form>
+        </div>
+        
+        <div class="filter-icon" onclick="toggleFilters()">
             ☰ Filtry
         </div>
 
@@ -32,15 +48,19 @@
             <a href="?sort=nowe" class="filter-link">Najnowsze</a> |
             <a href="?sort=popularne" class="filter-link">Najpopularniejsze</a> |
             <a href="?sort=kategoria" class="filter-link">Po kategorii</a> |
-            <a href="?" class="filter-link" style="color: red;">Resetuj</a>
+            <a href="?" class="filter-link reset">Resetuj</a>
         </div>
 
-        <div class="grid" style="margin-top: 20px;">
+        <div class="grid items-grid">
             {% for item in items %}
-                <div class="item-card" style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+                <div class="item-card">
                     <h4>{{ item.title }}</h4>
-                    <p>Lajki: {{ item.likes }}</p>
+                    <p class="item-city">📍 {{ item.city }}</p>
                     <p><small>{{ item.get_category_display }}</small></p>
+                    <p>{{ item.likes }} polubień</p>
+                    <a href="{% url 'initiative_detail' item.id %}">
+                        Szczegóły
+                    </a>
                 </div>
             {% empty %}
                 <p>Nie znaleziono żadnych inicjatyw.</p>

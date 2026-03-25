@@ -4,23 +4,23 @@
 
 <div class="initiative-container">
     {% for initiative in initiatives %}
-        <div class="card" style="border: 1px solid #ccc; margin-bottom: 20px; padding: 15px;">
+        <div class="initiative-card">
             <h3>{{ initiative.title }}</h3>
             <p><strong>Kategoria:</strong> {{ initiative.get_category_display }}</p>
             <p><strong>Miasto:</strong> {{ initiative.city }}</p>
             
             {% if initiative.image %}
-                <img src="{{ initiative.image.url }}" alt="{{ initiative.title }}" style="max-width: 300px; display: block; margin: 10px 0;">
+                <img src="{{ initiative.image.url }}" alt="{{ initiative.title }}">
             {% endif %}
 
             <p>{{ initiative.content|truncatewords:30 }}</p>
             
             <small>Dodano: {{ initiative.created_at|date:"d.m.Y H:i" }}</small>
             <br>
-            <span>❤️ Polubienia: {{ initiative.likes }}</span>
+            <span>Polubienia: {{ initiative.likes }}</span>
             
             {% if initiative.end_date %}
-                <p style="color: red;">Koniec: {{ initiative.end_date|date:"d.m.Y" }}</p>
+                <p class="end-date">Koniec: {{ initiative.end_date|date:"d.m.Y" }}</p>
             {% endif %}
         </div>
     {% empty %}

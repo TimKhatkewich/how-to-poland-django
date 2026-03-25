@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ initiative.title }} - How To Poland{% endblock %}
+
+{% block content %}
+    <div class="detail-container">
+        <a href="{% url 'initiative_list' %}" class="back-link">
+            Wróć do listy inicjatyw
+        </a>
+
+        <article class="detail-article">
+            {% if initiative.image %}
+                <img src="{{ initiative.image.url }}" alt="{{ initiative.title }}" class="detail-hero">
+            {% endif %}
+
+            <div class="detail-header">
+                <h1>{{ initiative.title }}</h1>
+                <p>
+                    <strong>Kategoria:</strong> <span class="category-badge">{{ initiative.get_category_display }}</span>
+                </p>
+            </div>
+
+            <div class="detail-meta">
+                <div class="meta-item">
+                    <h3>Lokalizacja</h3>
+                    <p>{{ initiative.city }}</p>
+                </div>
+                
+                <div class="meta-item">
+                    <h3>Polubienia</h3>
+                    <p id="likes-count">{{ initiative.likes }}</p>
+                </div>
+                
+                <div class="meta-item">
+                    <h3>Data utworzenia</h3>
+                    <p>{{ initiative.created_at|date:"d.m.Y" }}</p>
+                </div>
+
+                {% if initiative.end_date %}
+                    <div class="meta-item">
+                        <h3>Data zakończenia</h3>
+                        <p>{{ initiative.end_date|date:"d.m.Y H:i" }}</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if initiative.is_featured %}
+                <div class="featured-badge">
+                    <p><strong>Wyróżniona inicjatywa</strong></p>
+                </div>
+            {% endif %}
+
+            <div class="detail-description">
+                <h2>Opis</h2>
+                <div class="description-content">
+                    {{ initiative.content|linebreaks }}
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="like-btn" class="btn btn-info" onclick="likeInitiative({{ initiative.pk }})">
+                    Polub
+                </button>
+                
+                <form method="POST" action="{% url 'add_to_favorites' initiative.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn {% if is_favorite %}btn-danger{% else %}btn-warning{% endif %}">
+                        {% if is_favorite %}Usuń z ulubionych{% else %}Dodaj do ulubionych{% endif %}
+                    </button>
+                </form>
+                
+                <a href="{% url 'favorites_list' %}" class="btn btn-primary">
+                    Moje Ulubione
+                </a>
+                
+                <a href="{% url 'initiative_list' %}" class="btn btn-secondary">
+                    Wróć do listy
+                </a>
+                <a href="{% url 'initiative_add' %}" class="btn btn-success">
+                    + Dodaj nową inicjatywę
+                </a>
+            </div>
+
+            <script>
+                function likeInitiative(initiativeId) {
+                    fetch(`/initiative/${initiativeId}/like/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                            'Content-Type': 'application/json',
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('likes-count').textContent = `${data.likes}`;
+                            const btn = document.getElementById('like-btn');
+                            btn.textContent = data.liked ? 'Już lubiłeś!' : 'Polub';
+                            btn.classList.toggle('btn-info');
+                            btn.classList.toggle('btn-success');
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+                }
+            </script>
+        </article>
+    </div>
+{% endblock %}

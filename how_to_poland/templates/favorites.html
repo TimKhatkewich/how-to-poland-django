@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Moje Ulubione - How To Poland{% endblock %}
+
+{% block content %}
+    <div class="favorites-container">
+        <div class="favorites-header">
+            <h1>Moje Ulubione Inicjatywy</h1>
+            <a href="{% url 'initiative_list' %}" class="btn btn-secondary">
+                ← Wróć do listy
+            </a>
+        </div>
+
+        {% if items %}
+            <p class="favorites-count">Masz {{ items|length }} ulubionych inicjatyw</p>
+            
+            <div class="grid">
+                {% for item in items %}
+                    <div class="item-card favorite-card">
+                        <h4>{{ item.title }}</h4>
+                        <p class="item-city">{{ item.city }}</p>
+                        <p><small>{{ item.get_category_display }}</small></p>
+                        <p>{{ item.likes }} polubień</p>
+                        
+                        <div class="favorite-actions">
+                            <a href="{% url 'initiative_detail' item.id %}" class="btn btn-primary btn-sm">
+                                Szczegóły
+                            </a>
+                            <form method="POST" action="{% url 'add_to_favorites' item.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Usuń z ulubionych
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p style="font-size: 18px; color: #666; text-align: center; padding: 40px;">
+                    Nie masz jeszcze żadnych ulubionych inicjatyw.
+                </p>
+                <p style="text-align: center;">
+                    <a href="{% url 'initiative_list' %}" style="color: #007bff; text-decoration: none;">
+                        Przeglądaj inicjatywy i dodaj je do ulubionych
+                    </a>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
