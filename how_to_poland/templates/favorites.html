@@ -1,52 +1,67 @@
 {% extends 'base.html' %}
 
-{% block title %}Moje Ulubione - How To Poland{% endblock %}
+{% block title %}Twoje Ulubione Inicjatywy - How To Poland{% endblock %}
 
 {% block content %}
-    <div class="favorites-container">
-        <div class="favorites-header">
-            <h1>Moje Ulubione Inicjatywy</h1>
-            <a href="{% url 'initiative_list' %}" class="btn btn-secondary">
-                ← Wróć do listy
+    <div class="mb-12">
+        <h1 class="font-headline font-black text-5xl lg:text-7xl text-on-background tracking-tighter mb-4">Ulubione</h1>
+        <p class="font-body text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+            Tutaj znajdziesz wszystkie inicjatywy, programy i startupy, które zapisałeś. Twój osobisty zbiór inspiracji z polskiego ekosystemu innowacji.
+        </p>
+    </div>
+
+    <div class="flex justify-between items-center mb-8">
+        <p class="text-sm font-medium text-on-surface-variant">Zapisane <span class="text-on-surface font-bold text-primary">{{ favorites|length }}</span> pozycji</p>
+        <a href="{% url 'initiative_list' %}" class="bg-surface-container-high text-on-surface px-6 py-2.5 rounded-full font-headline font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+            Przeglądaj wszystkie
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {% for item in items %}
+        <!-- Initiative Card -->
+        <div class="bg-surface-container-lowest rounded-[2rem] p-8 group hover:shadow-[0_40px_80px_rgba(146,0,7,0.08)] transition-all duration-500 flex flex-col h-full border border-surface-container relative">
+            
+            <form method="POST" action="{% url 'add_to_favorites' item.pk %}" class="absolute top-6 right-6 z-10">
+                {% csrf_token %}
+                <button type="submit" class="w-10 h-10 bg-surface-container-lowest/80 backdrop-blur rounded-full flex items-center justify-center shadow-md hover:bg-error-container hover:text-on-error-container transition-all group/btn">
+                    <span class="material-symbols-outlined text-primary group-hover/btn:text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                </button>
+            </form>
+
+            <div class="flex justify-between items-start mb-8">
+                <div class="w-16 h-16 bg-surface-container-low rounded-2xl flex items-center justify-center group-hover:bg-primary-container transition-colors duration-500 overflow-hidden">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" class="w-full h-full object-cover" alt="Image">
+                    {% else %}
+                        <span class="material-symbols-outlined text-primary group-hover:text-on-primary text-3xl" data-icon="star">star</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <span class="text-primary font-black text-[10px] uppercase tracking-[0.2em] mb-2">{{ item.get_category_display }}</span>
+            <h3 class="font-headline font-extrabold text-xl text-on-surface mb-3 group-hover:text-primary transition-colors line-clamp-2" title="{{ item.title }}">{{ item.title }}</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow line-clamp-3">{{ item.content }}</p>
+            
+            <div class="flex items-center justify-between pt-6 border-t border-outline-variant/10">
+                <div class="flex items-center gap-2 text-on-surface-variant font-bold text-xs uppercase">
+                    <span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                    {{ item.city }}
+                </div>
+                <a href="{% url 'initiative_detail' item.id %}" class="bg-surface-container-high text-on-surface px-6 py-2.5 rounded-full font-headline font-bold text-xs uppercase tracking-widest group-hover:bg-primary group-hover:text-on-primary transition-all text-center">
+                    CZYTAJ
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-20 text-center">
+            <span class="material-symbols-outlined text-6xl text-outline mb-4">sentiment_dissatisfied</span>
+            <h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Brak zapisanych inicjatyw</h3>
+            <p class="text-on-surface-variant mb-8 max-w-md mx-auto">Twoja lista ulubionych jest pusta. Przeglądaj bazę i dodawaj interesujące Cię projekty, aby mieć do nich szybki dostęp w przyszłości.</p>
+            <a href="{% url 'initiative_list' %}" class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline font-extrabold text-sm uppercase tracking-widest inline-block hover:scale-105 transition-transform">
+                Odkryj Inicjatywy
             </a>
         </div>
-
-        {% if items %}
-            <p class="favorites-count">Masz {{ items|length }} ulubionych inicjatyw</p>
-            
-            <div class="grid">
-                {% for item in items %}
-                    <div class="item-card favorite-card">
-                        <h4>{{ item.title }}</h4>
-                        <p class="item-city">{{ item.city }}</p>
-                        <p><small>{{ item.get_category_display }}</small></p>
-                        <p>{{ item.likes }} polubień</p>
-                        
-                        <div class="favorite-actions">
-                            <a href="{% url 'initiative_detail' item.id %}" class="btn btn-primary btn-sm">
-                                Szczegóły
-                            </a>
-                            <form method="POST" action="{% url 'add_to_favorites' item.id %}" style="display: inline;">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    Usuń z ulubionych
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="empty-state">
-                <p style="font-size: 18px; color: #666; text-align: center; padding: 40px;">
-                    Nie masz jeszcze żadnych ulubionych inicjatyw.
-                </p>
-                <p style="text-align: center;">
-                    <a href="{% url 'initiative_list' %}" style="color: #007bff; text-decoration: none;">
-                        Przeglądaj inicjatywy i dodaj je do ulubionych
-                    </a>
-                </p>
-            </div>
-        {% endif %}
+        {% endfor %}
     </div>
 {% endblock %}

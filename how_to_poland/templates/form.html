@@ -1,10 +1,48 @@
-<h2>Dodaj nową inicjatywę</h2>
+{% extends 'base.html' %}
 
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    
-    {{ form.as_p }}
-    
-    <button type="submit" class="btn btn-success">Zapisz wydarzenie</button>
-    <a href="{% url 'initiative_list' %}">Anuluj</a>
-</form>
+{% block title %}Dodaj nową inicjatywę - How To Poland{% endblock %}
+
+{% block content %}
+    <div class="max-w-2xl mx-auto py-12">
+        <div class="mb-10 text-center">
+            <h1 class="font-headline font-black text-4xl md:text-5xl text-on-surface tracking-tighter mb-4">Dodaj Inicjatywę</h1>
+            <p class="font-body text-on-surface-variant leading-relaxed">
+                Podziel się nowym projektem w polskim ekosystemie innowacji. Wypełnij poniższy formularz.
+            </p>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-[2rem] p-8 md:p-12 shadow-[0_40px_80px_rgba(26,28,28,0.05)] border border-surface-container">
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                    <div class="flex flex-col gap-2">
+                        <label for="{{ field.id_for_label }}" class="font-headline font-bold text-sm tracking-widest text-primary uppercase">
+                            {{ field.label }}
+                        </label>
+                        
+                        {{ field.errors }}
+                        
+                        <div class="[&>input]:w-full [&>input]:bg-surface-container-low [&>input]:border-none [&>input]:rounded-xl [&>input]:py-3 [&>input]:px-4 [&>input]:text-on-surface [&>input]:font-medium [&>input]:focus:ring-2 [&>input]:focus:ring-primary [&>textarea]:w-full [&>textarea]:bg-surface-container-low [&>textarea]:border-none [&>textarea]:rounded-xl [&>textarea]:py-3 [&>textarea]:px-4 [&>textarea]:text-on-surface [&>textarea]:font-medium [&>textarea]:focus:ring-2 [&>textarea]:focus:ring-primary [&>select]:w-full [&>select]:bg-surface-container-low [&>select]:border-none [&>select]:rounded-xl [&>select]:py-3 [&>select]:px-4 [&>select]:text-on-surface [&>select]:font-medium [&>select]:focus:ring-2 [&>select]:focus:ring-primary">
+                            {{ field }}
+                        </div>
+                        
+                        {% if field.help_text %}
+                            <p class="text-xs text-on-surface-variant opacity-70 mt-1">{{ field.help_text|safe }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-8 mt-8 border-t border-outline-variant/20">
+                    <button type="submit" class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline font-extrabold text-sm uppercase tracking-widest active:scale-95 transition-all flex-grow text-center flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                        Zapisz Inicjatywę
+                    </button>
+                    <a href="{% url 'initiative_list' %}" class="bg-surface-container-high text-on-surface hover:bg-outline-variant/30 px-8 py-4 rounded-full font-headline font-extrabold text-sm uppercase tracking-widest active:scale-95 transition-all text-center flex items-center justify-center">
+                        Anuluj
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
