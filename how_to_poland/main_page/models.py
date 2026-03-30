@@ -18,7 +18,7 @@ class Initiative(models.Model):
     content = models.TextField()
     is_featured = models.BooleanField(default=False)
     city = models.CharField(max_length=100)
-    image = models.ImageField(upload_to='initiatives/%Y/%m/%d')
+    image = models.ImageField(upload_to='initiatives/%Y/%m/%d', null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     likes = models.IntegerField(default=0, verbose_name='Polubienia') 
     end_date = models.DateTimeField(null=True, blank=True, verbose_name='Data zakończenia')
