@@ -1,20 +1,52 @@
 {% load static %}
+
 <!DOCTYPE html>
-<html class="light" lang="pl">
+<html
+    class="light"
+    lang="pl"
+>
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>{% block title %}Baza Danych - How to Poland{% endblock %}</title>
+    <meta charset="utf-8"></meta>
+
+    <meta
+        content="width=device-width, initial-scale=1.0"
+        name="viewport"
+    ></meta>
+
+    <title>
+        {% block title %}Baza Danych - How to Poland{% endblock %}
+    </title>
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+
+    <link
+        href="https://fonts.googleapis.com"
+        rel="preconnect"
+    ></link>
+
+    <link
+        crossorigin=""
+        href="https://fonts.gstatic.com"
+        rel="preconnect"
+    ></link>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;display=swap"
+        rel="stylesheet"
+    ></link>
+
     <!-- Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet"
+    ></link>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
     <script id="tailwind-config">
-          tailwind.config = {
+        tailwind.config = {
             darkMode: "class",
             theme: {
               extend: {
@@ -77,81 +109,110 @@
             },
           }
     </script>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="{% static 'style.css' %}"
+    ></link>
 </head>
+
 <body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary">
     <!-- TopNavBar -->
-    <nav class="fixed top-0 w-full z-50 glass-nav bg-[#f9f9f9]/80 dark:bg-[#1a1c1c]/80 shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
+
+    <nav class="fixed top-0 w-full z-50 glass-nav bg-surface/80 dark:bg-on-surface/80 shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
         <div class="flex justify-between items-center h-20 px-12 w-full max-w-[1920px] mx-auto">
-            <a href="{% url 'initiative_list' %}" class="text-xl font-black font-['Epilogue'] text-[#920007] dark:text-[#ffb4ab] uppercase tracking-tighter">
-                How to Poland
-            </a>
-            <div class="hidden md:flex items-center gap-8">
-                <a class="font-['Epilogue'] font-bold tracking-tight text-sm text-[#2f3131] dark:text-[#e1e2e2] opacity-70 hover:opacity-100 hover:text-[#bf000c] transition-all" href="{% url 'initiative_list' %}">Ecosystem</a>
-                <a class="font-['Epilogue'] font-bold tracking-tight text-sm text-[#2f3131] dark:text-[#e1e2e2] opacity-70 hover:opacity-100 hover:text-[#bf000c] transition-all" href="#">Startups</a>
-                <a class="font-['Epilogue'] font-bold tracking-tight text-sm text-[#2f3131] dark:text-[#e1e2e2] opacity-70 hover:opacity-100 hover:text-[#bf000c] transition-all" href="#">Initiatives</a>
-                <a class="font-['Epilogue'] font-bold tracking-tight text-sm text-[#2f3131] dark:text-[#e1e2e2] opacity-70 hover:opacity-100 hover:text-[#bf000c] transition-all" href="#">Programs</a>
-            </div>
+            <a
+                href="{% url 'initiative_list' %}"
+                class="text-xl font-black font-headline text-primary dark:text-inverse-primary uppercase tracking-tighter"
+            >How to Poland</a>
+
             <div class="flex items-center gap-6">
-                <a href="{% url 'initiative_add' %}" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm tracking-tight active:scale-95 transition-all">
-                    Submit Data
-                </a>
-                <a href="{% url 'favorites_list' %}" class="flex items-center gap-2 font-bold opacity-70 hover:opacity-100 transition-all text-[#2f3131]">
+                <a
+                    href="{% url 'initiative_add' %}"
+                    class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm tracking-tight active:scale-95 transition-all"
+                >Dodaj inicjatywę</a>
+
+                <a
+                    href="{% url 'favorites_list' %}"
+                    class="flex items-center gap-2 font-bold opacity-70 hover:opacity-100 transition-all text-inverse-surface"
+                >
                     <span class="material-symbols-outlined">favorite</span>
                 </a>
             </div>
         </div>
     </nav>
+
     <!-- SideNavBar (Docked Desktop) -->
+
     <aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 pt-24 bg-surface-container-low flex-col gap-2 z-40">
-        <div class="px-6 mb-8">
-            <h2 class="font-headline font-extrabold text-primary text-2xl tracking-tighter uppercase">Poland Database</h2>
-            <p class="text-xs font-medium opacity-50 tracking-widest uppercase mt-1">v2.4 Editorial Edition</p>
-        </div>
-        <nav class="flex flex-col gap-1 pr-4">
-            <a class="flex items-center gap-4 px-6 py-3 text-[#2f3131] opacity-60 hover:bg-[#e6bdb7]/20 hover:text-[#920007] transition-colors duration-300" href="{% url 'initiative_list' %}">
-                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-                <span class="font-medium text-sm">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-4 px-6 py-3 bg-[#ffffff] text-[#920007] font-bold rounded-r-full shadow-sm" href="{% url 'initiative_list' %}">
-                <span class="material-symbols-outlined" data-icon="database">database</span>
-                <span class="font-medium text-sm">Directory</span>
-            </a>
-            <a class="flex items-center gap-4 px-6 py-3 text-[#2f3131] opacity-60 hover:bg-[#e6bdb7]/20 hover:text-[#920007] transition-colors duration-300" href="#">
-                <span class="material-symbols-outlined" data-icon="payments">payments</span>
-                <span class="font-medium text-sm">Funding</span>
-            </a>
-            <a class="flex items-center gap-4 px-6 py-3 text-[#2f3131] opacity-60 hover:bg-[#e6bdb7]/20 hover:text-[#920007] transition-colors duration-300" href="#">
-                <span class="material-symbols-outlined" data-icon="group">group</span>
-                <span class="font-medium text-sm">Talent</span>
-            </a>
-            <a class="flex items-center gap-4 px-6 py-3 text-[#2f3131] opacity-60 hover:bg-[#e6bdb7]/20 hover:text-[#920007] transition-colors duration-300" href="#">
-                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
-                <span class="font-medium text-sm">Analytics</span>
-            </a>
-        </nav>
-        <div class="mt-auto p-6">
-            <a href="{% url 'favorites_list' %}" class="flex items-center justify-center w-full py-3 bg-surface-container-highest text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-outline-variant/20 transition-all">
-                Twoje Ulubione {% if 'favorites' in request.session %}({{ request.session.favorites|length }}){% endif %}
-            </a>
+
+        <div class="p-6">
+            <div class="space-y-2">
+                {% if favorite_initiatives %}
+                    <div class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Twoje Ulubione</div>
+                    
+                    <div id="favorites-container" class="space-y-2 max-h-[200px] overflow-y-auto">
+                        {% for item in favorite_initiatives %}
+                            <a
+                                href="{% url 'initiative_detail' item.id %}"
+                                class="block w-full py-2 px-3 bg-surface-container-highest text-on-surface text-xs font-semibold rounded-lg hover:bg-primary hover:text-on-primary transition-all truncate"
+                                title="{{ item.title }}"
+                            >
+                                {{ item.title }}
+                            </a>
+                        {% endfor %}
+                    </div>
+
+                    {% if favorites_remaining > 0 %}
+                        <a
+                            href="{% url 'favorites_list' %}"
+                            class="block w-full text-center py-2 px-3 text-primary font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-surface-container-highest transition-all"
+                        >
+                            ... i {{ favorites_remaining }} więcej
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a
+                        href="{% url 'initiative_list' %}"
+                        class="flex items-center justify-center w-full py-3 bg-surface-container-highest text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-outline-variant/20 transition-all"
+                    >
+                        Brak ulubionych
+                    </a>
+                {% endif %}
+            </div>
         </div>
     </aside>
 
     <!-- Main Content Canvas -->
+
     <main class="lg:ml-64 pt-28 px-6 lg:px-12 pb-24 max-w-[1600px] min-h-screen">
         {% block content %}
         {% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="w-full py-16 bg-[#1a1c1c] dark:bg-[#000000] flex flex-col items-center justify-center gap-8 px-12 text-center lg:pl-64">
-        <div class="text-[#ffffff] font-bold font-['Epilogue'] text-2xl tracking-tighter uppercase">How to Poland</div>
+
+    <footer class="w-full py-16 bg-on-surface dark:bg-black flex flex-col items-center justify-center gap-8 px-12 text-center lg:pl-64">
+        <div class="text-white font-bold font-headline text-2xl tracking-tighter uppercase">How to Poland</div>
+
         <div class="flex flex-wrap justify-center gap-8">
-            <a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e1e2e2] opacity-50 hover:opacity-100 hover:text-[#ffffff] transition-opacity" href="#">Privacy Policy</a>
-            <a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e1e2e2] opacity-50 hover:opacity-100 hover:text-[#ffffff] transition-opacity" href="#">Data Methodology</a>
-            <a class="font-['Manrope'] text-xs tracking-widest uppercase text-[#e1e2e2] opacity-50 hover:opacity-100 hover:text-[#ffffff] transition-opacity" href="#">Contact Archive</a>
+            <a
+                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#"
+            >Privacy Policy</a>
+
+            <a
+                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#"
+            >Data Methodology</a>
+
+            <a
+                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#"
+            >Contact Archive</a>
         </div>
-        <div class="font-['Manrope'] text-xs tracking-widest uppercase text-[#ffb4ab]">
+
+        <div class="font-body text-xs tracking-widest uppercase text-inverse-primary">
             © 2024 How to Poland. An Academic Editorial Production.
         </div>
     </footer>

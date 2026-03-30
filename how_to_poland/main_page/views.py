@@ -56,7 +56,6 @@ def initiative_detail(request, pk):
     })
 
 def like_initiative(request, pk):
-    """Toggle like for an initiative (AJAX)"""
     if request.method == 'POST':
         initiative = get_object_or_404(Initiative, pk=pk)
         
@@ -79,7 +78,6 @@ def like_initiative(request, pk):
     return JsonResponse({'success': False}, status=400)
 
 def add_to_favorites(request, pk):
-    """Toggle favorite for an initiative"""
     initiative = get_object_or_404(Initiative, pk=pk)
     
     if 'favorites' not in request.session:
@@ -107,7 +105,6 @@ def add_to_favorites(request, pk):
     return redirect('initiative_detail', pk=pk)
 
 def favorites_list(request):
-    """Display all favorite initiatives"""
     favorites_ids = request.session.get('favorites', [])
     
     if favorites_ids:
