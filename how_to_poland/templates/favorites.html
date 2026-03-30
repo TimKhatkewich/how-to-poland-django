@@ -72,7 +72,7 @@
         </div>
 
         <span class="text-primary font-black text-[10px] uppercase tracking-[0.2em] mb-2">
-            {{ item.get_category_display }}
+            {{ item.category.name|default:"Inne" }}
         </span>
 
         <h3

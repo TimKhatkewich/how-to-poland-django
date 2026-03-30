@@ -37,7 +37,7 @@
 
             <div class="absolute top-0 right-12 -mt-6">
                 <span class="bg-primary text-on-primary px-4 py-2 rounded-full font-black text-xs uppercase tracking-widest shadow-lg">
-                    {{ initiative.get_category_display }}
+                    {{ initiative.category.name|default:"Inne" }}
                 </span>
             </div>
 
@@ -45,7 +45,7 @@
 
             <div class="mb-6">
                 <span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-black text-[10px] uppercase tracking-widest">
-                    {{ initiative.get_category_display }}
+                    {{ initiative.category.name|default:"Inne" }}
                 </span>
             </div>
 
