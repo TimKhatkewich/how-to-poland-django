@@ -1,3 +1,5 @@
+from urllib import request
+
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView
 from .models import Initiative, Category
@@ -6,6 +8,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
 from django.http import JsonResponse
 import json
+
+def main_page(request):
+    return render(request, 'main.html')
+
+
 
 def initiative_list(request):
     sort = request.GET.get('sort')

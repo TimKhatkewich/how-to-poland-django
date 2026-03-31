@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Poland | Odkryj możliwości w Polsce</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+    <script src="{% static 'tailwind.config.js' %}"></script>
+</head>
+<body class="font-body selection:bg-primary/20">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#f9f9f9]/80 dark:bg-[#2f3131]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
+        <div class="flex justify-between items-center h-20 px-8 md:px-12 max-w-[1440px] mx-auto">
+            <div class="text-2xl font-black tracking-tighter text-[#1a1c1c] dark:text-[#f3f3f3]">How to Poland</div>
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#bf000c] border-b-2 border-[#bf000c] pb-1 hover:opacity-100 transition-opacity duration-300" href="{% url 'main_page' %}">Strona główna</a>
+                <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#1a1c1c] dark:text-[#f3f3f3] opacity-70 hover:opacity-100 transition-opacity duration-300" href="{% url 'initiative_list' %}">Baza Inicjatyw</a>
+                <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#1a1c1c] dark:text-[#f3f3f3] opacity-70 hover:opacity-100 transition-opacity duration-300" href="#">Poradniki</a>
+                <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#1a1c1c] dark:text-[#f3f3f3] opacity-70 hover:opacity-100 transition-opacity duration-300" href="#">O nas</a>
+            </div>
+            <button class="bg-primary-container text-on-primary px-6 py-3 rounded-xl font-headline font-bold text-sm uppercase tracking-wider scale-95 active:scale-90 transition-transform">
+                Zobacz możliwości
+            </button>
+        </div>
+    </nav>
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[921px] flex items-center overflow-hidden px-8 md:px-12 max-w-[1440px] mx-auto">
+            <div class="editorial-grid w-full items-center">
+                <div class="col-span-12 md:col-span-7 z-10 py-20">
+                    <span class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-xs uppercase tracking-widest mb-6">Discovery Platform</span>
+                    <h1 class="font-headline text-6xl md:text-8xl font-black text-on-background tracking-tighter leading-[0.9] mb-8">
+                        Zostajesz w Polsce czy wyjeżdżasz?
+                    </h1>
+                    <p class="font-body text-xl text-on-surface-variant max-w-xl leading-relaxed mb-12">
+                        Wierzymy, że decyzja o przyszłości powinna opierać się na faktach, a nie braku świadomości. Odkryj tysiące ukrytych możliwości, o których nie mówią w mediach.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary-container text-on-primary px-10 py-5 rounded-xl font-headline font-bold text-lg uppercase tracking-tight shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+                            Zobacz możliwości
+                        </button>
+                        <button class="border-2 border-surface-container-highest text-on-surface px-10 py-5 rounded-xl font-headline font-bold text-lg uppercase tracking-tight hover:bg-surface-container-low transition-colors">
+                            Znajdź coś dla siebie
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden md:block col-span-5 relative h-full min-h-[600px]">
+                    <div class="absolute inset-0 bg-surface-container-low rounded-[3rem] overflow-hidden rotate-3">
+                        <img alt="Professional growth" class="w-full h-full object-cover grayscale-[0.2] hover:scale-110 transition-transform duration-700" data-alt="Modern minimalist office interior with young professional looking thoughtfully at a large window with soft morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBOxb91T_TR_DxMoMhCvQsPCsaLBeK4O33dQYS-w9kDPdtbU-B3KgRwnM6Fbkza-u9MlB5r6CWeXLX7ZmFK3jVXo9nqL0c6vGuEdAz1dnawUpTjv6_2ToNKHK17oS_Xs1CJXiZQDvjdnkDxEbHZvLGQz1JsNi8G4P_apNAoVC3jo36uU01tWXACVA9ISGbLKrcEW8-QVHenFPN22uAfsOy_-P2r9EoKZcye_QlHQt18zQRJOCUEMXRU5QBtBua4n_EwlnTLtx0kp4"/>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 bg-white p-8 rounded-xl shadow-xl z-20 max-w-[240px]">
+                        <p class="text-sm font-bold text-primary mb-2">NOWA BAZA</p>
+                        <p class="text-on-background font-medium">Dostęp do ponad 500 programów grantowych i stażowych.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Jak to działa -->
+        <section class="bg-inverse-surface py-32 px-8 md:px-12">
+            <div class="max-w-[1440px] mx-auto">
+                <div class="mb-24 flex flex-col md:flex-row justify-between items-end gap-8">
+                    <div class="max-w-2xl">
+                        <h2 class="font-headline text-5xl md:text-6xl font-black text-surface tracking-tighter mb-6">Jak to działa</h2>
+                        <p class="text-surface-variant text-lg leading-relaxed">Systematycznie przeszukujemy rynek, aby dostarczyć Ci gotowe rozwiązania dla Twojej kariery i rozwoju osobistego w Polsce.</p>
+                    </div>
+                    <div class="text-surface-variant font-headline text-8xl font-black opacity-10">01-04</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                    <div class="group">
+                        <div class="text-6xl font-headline font-black text-primary-container mb-6 opacity-40 group-hover:opacity-100 transition-opacity">01</div>
+                        <h3 class="text-surface font-bold text-2xl mb-4 font-headline">Wchodzisz</h3>
+                        <p class="text-surface-variant opacity-80">Przeglądasz wyselekcjonowane kategorie dopasowane do Twojego profilu i ambicji.</p>
+                    </div>
+                    <div class="group">
+                        <div class="text-6xl font-headline font-black text-primary-container mb-6 opacity-40 group-hover:opacity-100 transition-opacity">02</div>
+                        <h3 class="text-surface font-bold text-2xl mb-4 font-headline">Odkrywasz</h3>
+                        <p class="text-surface-variant opacity-80">Poznajesz inicjatywy, o których istnieniu wcześniej nie miałeś pojęcia.</p>
+                    </div>
+                    <div class="group">
+                        <div class="text-6xl font-headline font-black text-primary-container mb-6 opacity-40 group-hover:opacity-100 transition-opacity">03</div>
+                        <div class="bg-primary/20 p-6 rounded-xl -m-6 mb-6">
+                            <h3 class="text-surface font-bold text-2xl mb-4 font-headline">Dostajesz</h3>
+                            <p class="text-surface-variant opacity-80">Otrzymujesz konkretne linki, terminy i wymagania rekrutacyjne w jednym miejscu.</p>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <div class="text-6xl font-headline font-black text-primary-container mb-6 opacity-40 group-hover:opacity-100 transition-opacity">04</div>
+                        <h3 class="text-surface font-bold text-2xl mb-4 font-headline">Podejmujesz</h3>
+                        <p class="text-surface-variant opacity-80">Świadomie decydujesz o swoim następnym kroku na polskim rynku.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Co znajdziesz -->
+        <section class="py-32 px-8 md:px-12 max-w-[1440px] mx-auto bg-surface">
+            <h2 class="font-headline text-5xl md:text-6xl font-black text-on-background tracking-tighter mb-20 text-center">Co znajdziesz</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Programs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Group of diverse young university students studying together in a modern library with wooden tables and warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLRTJdsd76t8MiygHKXHvjWqiB5oJ9EtzRJslCoBRn5o2RfWMoeFBHM_rKgj-b5kVgGBnChBCr2iqTDTxLzvWesdmANygBWTNfshaSwNYIXDh1qwlUzQxWeeIXPntMoeKDLmuymHutD-oBI_Ad_jHLhGHGupJuOtwTa82XKSN_JQipjW-PJDiyqfzNZ3qg8vtO3OyEixkqXmKRU554mikAqjFGpcG_4Ex5W3ic8GeAVr2kcIbfis0dKVN4SrmF1-7U69oA2AcCmdQ"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary scale-75">school</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Edukacja</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="font-headline text-2xl font-bold mb-4 leading-tight">Konkursy i programy rozwojowe</h4>
+                        <p class="text-on-surface-variant mb-8 leading-relaxed">Od prestiżowych stypendiów po lokalne programy mentorskie, które przyspieszą Twoją karierę.</p>
+                        <div class="mt-auto">
+                            <a class="text-primary font-bold flex items-center gap-2 group/link" href="#">
+                                Przeglądaj programy
+                                <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Startups" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant startup workspace with brainstorming walls and young creative teams collaborating in a high-ceiling industrial loft" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0MUgJKAX0bZ6gGWnwdsHelt0eSkQnCOkowjv8Qc6VbkfCdHIKH_qByHJgUHfzwGOpuUBwTduQaIxfEmtXIfX-t2gDCpwewP0Y-mAIWV3M6nJdgP8zVNARQ0NCzuh0BIH3E5FTzcDckhTTG3CGvyr7bWXqwVn8pYvXD2aE6iXa7xYi3kD2dIEZ7gJtLShoRk7Hqr2-R11KPRFGGvTO8DOvKtgTbMNw04PpFlLTjlqEnHiXEMpy-XY7GgyxdgJu7GqfTlz6YudQVLQ"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary scale-75">rocket_launch</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Innowacje</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="font-headline text-2xl font-bold mb-4 leading-tight">Startupy i inicjatywy</h4>
+                        <p class="text-on-surface-variant mb-8 leading-relaxed">Projekty technologiczne i społeczne, które szukają świeżej perspektywy i ambitnych ludzi.</p>
+                        <div class="mt-auto">
+                            <a class="text-primary font-bold flex items-center gap-2 group/link" href="#">
+                                Poznaj inicjatywy
+                                <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Projects" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated 3D abstract composition of interlocking metallic rings and glowing energy paths, symbolizing deep collaboration, unity, and interconnected systems in a professional and modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-31m8X-Y6G-E1i0_86z8-RzXG9tL_70Y1p3q2i8u6v5w4x3y2z1a0b1c2d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8t9u0v1w2x3y4z5a6b7c8d9e0f1g2h3i4j5k6l7m8n9o0p1q2r3s4t5u6v7w8x9y0z1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4x5y6z7a8b9c0d1e2f3g4h5i6j7k8l9m0n1o2p3q4r5s6t7u8v9w0x1y2z3"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary scale-75">handshake</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Współpraca</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="font-headline text-2xl font-bold mb-4 leading-tight">Projekty, w które możesz się zaangażować</h4>
+                        <p class="text-on-surface-variant mb-8 leading-relaxed">Wolontariaty kompetencyjne, stowarzyszenia i NGO-sy zmieniające rzeczywistość wokół nas.</p>
+                        <div class="mt-auto">
+                            <a class="text-primary font-bold flex items-center gap-2 group/link" href="#">
+                                Dołącz do projektu
+                                <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Obietnica -->
+        <section class="py-32 px-8 md:px-12 bg-surface-container-low overflow-hidden">
+            <div class="max-w-[1440px] mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+                    <div class="relative order-2 md:order-1">
+                        <div class="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
+                            <img alt="Lifestyle inspiration" class="w-full h-full object-cover" data-alt="Candid portrait of a young visionary man in smart casual attire walking through a modern urban district, smiling with confidence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YXLIJ9RZYRevfGSttYKXCs9BthmC6HAdQgAxWIpJREd8jYphn_roaoPszsktVfqEMJ45LGIsN0G9lXGScbCaFps2VDA4YE6U3nODTF3g1FulVT88xLkzWabAklC6V3XZDZttTrgPKvaE1numJuqFFkH-RCASp2QvEXs3WZgWzyUPFqSFeVL8Qs271iX89HYLYND60PLO7klivkqkr5K7Bz10eIfDGi1aLC3_y9M24ymjLYHRKCMGQ5zFCrgmO-5h-10A3doKw6Y"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                        </div>
+                        <div class="absolute -top-10 -right-10 bg-primary p-12 rounded-full text-white font-black text-2xl font-headline tracking-tighter w-40 h-40 flex items-center justify-center text-center leading-none">
+                            TWOJA DROGA
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <span class="text-primary font-bold tracking-widest uppercase mb-4 block">Nasza Obietnica</span>
+                        <h2 class="font-headline text-5xl md:text-7xl font-black text-on-background tracking-tighter leading-[0.9] mb-12">
+                            Nie powiemy Ci, co masz robić. Pokażemy Ci, co istnieje.
+                        </h2>
+                        <div class="space-y-8">
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                    <span class="material-symbols-outlined text-primary">verified</span>
+                                </div>
+                                <div>
+                                    <p class="font-headline text-xl font-bold mb-2">Wiarygodne źródła</p>
+                                    <p class="text-on-surface-variant">Każda inicjatywa jest weryfikowana przez nasz zespół pod kątem autentyczności.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                    <span class="material-symbols-outlined text-primary">diversity_3</span>
+                                </div>
+                                <div>
+                                    <p class="font-headline text-xl font-bold mb-2">Dostęp dla każdego</p>
+                                    <p class="text-on-surface-variant">Od studentów po doświadczonych specjalistów. Każdy znajdzie tu ścieżkę dla siebie.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="mt-16 bg-primary-container text-on-primary px-12 py-6 rounded-xl font-headline font-bold text-xl uppercase tracking-tight shadow-xl hover:scale-105 transition-transform">
+                            Zacznij eksplorację
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full py-12 px-8 bg-[#f3f3f3] dark:bg-[#2f3131]">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-[1440px] mx-auto">
+            <div class="font-['Epilogue'] font-bold text-lg text-[#1a1c1c] dark:text-[#f3f3f3]">How to Poland</div>
+            <div class="flex gap-8 font-['Manrope'] text-sm tracking-wide">
+                <a class="text-[#1a1c1c]/60 dark:text-[#f3f3f3]/60 hover:text-[#bf000c] transition-colors duration-200" href="#">Polityka prywatności</a>
+                <a class="text-[#1a1c1c]/60 dark:text-[#f3f3f3]/60 hover:text-[#bf000c] transition-colors duration-200" href="#">Regulamin</a>
+                <a class="text-[#1a1c1c]/60 dark:text-[#f3f3f3]/60 hover:text-[#bf000c] transition-colors duration-200 font-bold text-[#bf000c]" href="#">Kontakt</a>
+            </div>
+            <div class="text-[#1a1c1c]/60 dark:text-[#f3f3f3]/60 font-['Manrope'] text-sm tracking-wide opacity-80">
+                © 2024 How to Poland. Wszelkie prawa zastrzeżone.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
