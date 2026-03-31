@@ -90,7 +90,7 @@
 
             <div class="absolute bottom-0 left-0 p-10">
                 <span class="bg-primary-container text-on-primary-container px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4 inline-block">
-                    {{ item.get_category_display }}
+                    {{ item.category.name|default:"Inne" }}
                 </span>
 
                 <h3 class="text-white font-headline font-black text-4xl mb-2">{{ item.title }}</h3>
@@ -126,7 +126,7 @@
 
             <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <span class="bg-surface-container-lowest/80 text-on-surface px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest mb-2 inline-block">
-                    {{ item.get_category_display }}
+                    {{ item.category.name|default:"Inne" }}
                 </span>
 
                 <h3 class="text-on-surface group-hover:text-white font-headline font-bold text-2xl truncate">{{ item.title }}</h3>
@@ -261,7 +261,7 @@
                 </div>
 
                 <span class="text-primary font-black text-[10px] uppercase tracking-[0.2em] mb-2">
-                    {{ item.get_category_display }}
+                    {{ item.category.name|default:"Inne" }}
                 </span>
 
                 <h3

@@ -1,17 +1,14 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html
-    class="light"
-    lang="pl"
->
-<head>
-    <meta charset="utf-8"></meta>
+<html class="light" lang="pl">
 
-    <meta
-        content="width=device-width, initial-scale=1.0"
-        name="viewport"
-    ></meta>
+<head>
+    <meta charset="utf-8">
+    </meta>
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    </meta>
 
     <title>
         {% block title %}Baza Danych - How to Poland{% endblock %}
@@ -19,28 +16,23 @@
 
     <!-- Fonts -->
 
-    <link
-        href="https://fonts.googleapis.com"
-        rel="preconnect"
-    ></link>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    </link>
 
-    <link
-        crossorigin=""
-        href="https://fonts.gstatic.com"
-        rel="preconnect"
-    ></link>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    </link>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;display=swap"
-        rel="stylesheet"
-    ></link>
+        rel="stylesheet">
+    </link>
 
     <!-- Material Symbols -->
 
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet"
-    ></link>
+        rel="stylesheet">
+    </link>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -49,93 +41,90 @@
         tailwind.config = {
             darkMode: "class",
             theme: {
-              extend: {
-                colors: {
-                  "surface-container-low": "#f3f3f3",
-                  "on-surface": "#1a1c1c",
-                  "on-error-container": "#93000a",
-                  "error": "#ba1a1a",
-                  "on-primary": "#ffffff",
-                  "on-tertiary-fixed-variant": "#003ea6",
-                  "on-surface-variant": "#5d3f3c",
-                  "secondary": "#a8372d",
-                  "on-tertiary-container": "#ccd7ff",
-                  "inverse-surface": "#2f3131",
-                  "outline-variant": "#e6bdb7",
-                  "on-primary-fixed-variant": "#930007",
-                  "surface-tint": "#c0010d",
-                  "surface-dim": "#dadada",
-                  "surface-container": "#eeeeee",
-                  "primary-container": "#bf000c",
-                  "on-secondary-fixed-variant": "#881f18",
-                  "secondary-fixed-dim": "#ffb4aa",
-                  "surface-container-lowest": "#ffffff",
-                  "inverse-primary": "#ffb4aa",
-                  "primary-fixed-dim": "#ffb4aa",
-                  "surface": "#f9f9f9",
-                  "on-secondary": "#ffffff",
-                  "inverse-on-surface": "#f1f1f1",
-                  "secondary-fixed": "#ffdad5",
-                  "surface-container-high": "#e8e8e8",
-                  "outline": "#916f6a",
-                  "primary-fixed": "#ffdad5",
-                  "on-secondary-container": "#710d0b",
-                  "on-error": "#ffffff",
-                  "tertiary-container": "#0053d8",
-                  "error-container": "#ffdad6",
-                  "background": "#f9f9f9",
-                  "tertiary-fixed": "#dbe1ff",
-                  "surface-bright": "#f9f9f9",
-                  "on-primary-fixed": "#410001",
-                  "surface-variant": "#e2e2e2",
-                  "on-tertiary-fixed": "#00174a",
-                  "tertiary": "#003ea6",
-                  "on-tertiary": "#ffffff",
-                  "surface-container-highest": "#e2e2e2",
-                  "secondary-container": "#ff7767",
-                  "on-primary-container": "#ffccc5",
-                  "on-background": "#1a1c1c",
-                  "tertiary-fixed-dim": "#b3c5ff",
-                  "primary": "#920007",
-                  "on-secondary-fixed": "#410001"
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f3f3f3",
+                        "on-surface": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#003ea6",
+                        "on-surface-variant": "#5d3f3c",
+                        "secondary": "#a8372d",
+                        "on-tertiary-container": "#ccd7ff",
+                        "inverse-surface": "#2f3131",
+                        "outline-variant": "#e6bdb7",
+                        "on-primary-fixed-variant": "#930007",
+                        "surface-tint": "#c0010d",
+                        "surface-dim": "#dadada",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#bf000c",
+                        "on-secondary-fixed-variant": "#881f18",
+                        "secondary-fixed-dim": "#ffb4aa",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#ffb4aa",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "surface": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed": "#ffdad5",
+                        "surface-container-high": "#e8e8e8",
+                        "outline": "#916f6a",
+                        "primary-fixed": "#ffdad5",
+                        "on-secondary-container": "#710d0b",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#0053d8",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed": "#410001",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary-fixed": "#00174a",
+                        "tertiary": "#003ea6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-container": "#ff7767",
+                        "on-primary-container": "#ffccc5",
+                        "on-background": "#1a1c1c",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "primary": "#920007",
+                        "on-secondary-fixed": "#410001"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
                 },
-                fontFamily: {
-                  "headline": ["Epilogue"],
-                  "body": ["Manrope"],
-                  "label": ["Manrope"]
-                },
-                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-              },
             },
-          }
+        }
     </script>
 
-    <link
-        rel="stylesheet"
-        href="{% static 'style.css' %}"
-    ></link>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    </link>
 </head>
 
 <body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary">
     <!-- TopNavBar -->
 
-    <nav class="fixed top-0 w-full z-50 glass-nav bg-surface/80 dark:bg-on-surface/80 shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
+    <nav
+        class="fixed top-0 w-full z-50 glass-nav bg-surface/80 dark:bg-on-surface/80 shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
         <div class="flex justify-between items-center h-20 px-12 w-full max-w-[1920px] mx-auto">
-            <a
-                href="{% url 'initiative_list' %}"
-                class="text-xl font-black font-headline text-primary dark:text-inverse-primary uppercase tracking-tighter"
-            >How to Poland</a>
+            <a href="{% url 'initiative_list' %}"
+                class="text-xl font-black font-headline text-primary dark:text-inverse-primary uppercase tracking-tighter">How
+                to Poland</a>
 
             <div class="flex items-center gap-6">
-                <a
-                    href="{% url 'initiative_add' %}"
-                    class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm tracking-tight active:scale-95 transition-all"
-                >Dodaj inicjatywę</a>
 
-                <a
-                    href="{% url 'favorites_list' %}"
-                    class="flex items-center gap-2 font-bold opacity-70 hover:opacity-100 transition-all text-inverse-surface"
-                >
+                <a href="{% url 'initiative_add' %}"
+                    class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm tracking-tight active:scale-95 transition-all">Dodaj
+                    inicjatywę</a>
+
+
+                <a href="{% url 'favorites_list' %}"
+                    class="flex items-center gap-2 font-bold opacity-70 hover:opacity-100 transition-all text-inverse-surface">
                     <span class="material-symbols-outlined">favorite</span>
                 </a>
             </div>
@@ -149,35 +138,29 @@
         <div class="p-6">
             <div class="space-y-2">
                 {% if favorite_initiatives %}
-                    <div class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Twoje Ulubione</div>
-                    
-                    <div id="favorites-container" class="space-y-2 max-h-[200px] overflow-y-auto">
-                        {% for item in favorite_initiatives %}
-                            <a
-                                href="{% url 'initiative_detail' item.id %}"
-                                class="block w-full py-2 px-3 bg-surface-container-highest text-on-surface text-xs font-semibold rounded-lg hover:bg-primary hover:text-on-primary transition-all truncate"
-                                title="{{ item.title }}"
-                            >
-                                {{ item.title }}
-                            </a>
-                        {% endfor %}
-                    </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Twoje Ulubione</div>
 
-                    {% if favorites_remaining > 0 %}
-                        <a
-                            href="{% url 'favorites_list' %}"
-                            class="block w-full text-center py-2 px-3 text-primary font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-surface-container-highest transition-all"
-                        >
-                            ... i {{ favorites_remaining }} więcej
-                        </a>
-                    {% endif %}
-                {% else %}
-                    <a
-                        href="{% url 'initiative_list' %}"
-                        class="flex items-center justify-center w-full py-3 bg-surface-container-highest text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-outline-variant/20 transition-all"
-                    >
-                        Brak ulubionych
+                <div id="favorites-container" class="space-y-2 max-h-[200px] overflow-y-auto">
+                    {% for item in favorite_initiatives %}
+                    <a href="{% url 'initiative_detail' item.id %}"
+                        class="block w-full py-2 px-3 bg-surface-container-highest text-on-surface text-xs font-semibold rounded-lg hover:bg-primary hover:text-on-primary transition-all truncate"
+                        title="{{ item.title }}">
+                        {{ item.title }}
                     </a>
+                    {% endfor %}
+                </div>
+
+                {% if favorites_remaining > 0 %}
+                <a href="{% url 'favorites_list' %}"
+                    class="block w-full text-center py-2 px-3 text-primary font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-surface-container-highest transition-all">
+                    ... i {{ favorites_remaining }} więcej
+                </a>
+                {% endif %}
+                {% else %}
+                <a href="{% url 'initiative_list' %}"
+                    class="flex items-center justify-center w-full py-3 bg-surface-container-highest text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-outline-variant/20 transition-all">
+                    Brak ulubionych
+                </a>
                 {% endif %}
             </div>
         </div>
@@ -192,24 +175,19 @@
 
     <!-- Footer -->
 
-    <footer class="w-full py-16 bg-on-surface dark:bg-black flex flex-col items-center justify-center gap-8 px-12 text-center lg:pl-64">
+    <footer
+        class="w-full py-16 bg-on-surface dark:bg-black flex flex-col items-center justify-center gap-8 px-12 text-center lg:pl-64">
         <div class="text-white font-bold font-headline text-2xl tracking-tighter uppercase">How to Poland</div>
 
         <div class="flex flex-wrap justify-center gap-8">
-            <a
-                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
-                href="#"
-            >Privacy Policy</a>
+            <a class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#">Privacy Policy</a>
 
-            <a
-                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
-                href="#"
-            >Data Methodology</a>
+            <a class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#">Data Methodology</a>
 
-            <a
-                class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
-                href="#"
-            >Contact Archive</a>
+            <a class="font-body text-xs tracking-widest uppercase text-inverse-on-surface opacity-50 hover:opacity-100 hover:text-white transition-opacity"
+                href="#">Contact Archive</a>
         </div>
 
         <div class="font-body text-xs tracking-widest uppercase text-inverse-primary">
@@ -217,4 +195,5 @@
         </div>
     </footer>
 </body>
+
 </html>
