@@ -55,53 +55,9 @@
 <!-- Featured / Trending Section (Bento Grid Style) -->
 
 <section class="mb-16">
-    <div class="flex justify-between items-end mb-8">
-        <div>
-            <span class="text-primary font-bold text-xs uppercase tracking-[0.2em]">Wybrane dla Ciebie</span>
-
-            <h2 class="font-headline font-extrabold text-3xl tracking-tight mt-1">Trending Initiatives</h2>
-        </div>
-    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:h-[500px]">
         {% for item in featured %}
-                {% if forloop.first %}
-
-        <!-- Featured Card 1 (Large) -->
-
-        <a
-            href="{% url 'initiative_detail' item.id %}"
-            class="md:col-span-2 relative group overflow-hidden rounded-3xl bg-inverse-surface block h-96 md:h-auto"
-        >
-            {% if item.image %}
-
-            <img
-                src="{{ item.image.url }}"
-                alt="{{ item.title }}"
-                class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
-            >
-
-            {% else %}
-
-            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-primary-container to-tertiary-container opacity-60 group-hover:scale-105 transition-transform duration-700"></div>
-            {% endif %}
-
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-
-            <div class="absolute bottom-0 left-0 p-10">
-                <span class="bg-primary-container text-on-primary-container px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4 inline-block">
-                    {{ item.category.name|default:"Inne" }}
-                </span>
-
-                <h3 class="text-white font-headline font-black text-4xl mb-2">{{ item.title }}</h3>
-
-                <p class="text-white/70 font-medium max-w-md truncate">
-                    {{ item.content|truncatechars:100 }}
-                </p>
-            </div>
-        </a>
-
-        {% else %}
 
         <!-- Featured Card 2+ (Vertical) -->
 
@@ -194,19 +150,6 @@
                     </div>
                 </div>
 
-                <div class="pt-6 mt-6 border-t border-outline-variant/20">
-                    <a
-                        href="?"
-                        class="text-primary font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
-                    >
-                        Resetuj Wszystkie Filtry
-
-                        <span
-                            class="material-symbols-outlined text-sm"
-                            data-icon="close"
-                        >close</span>
-                    </a>
-                </div>
             </form>
         </div>
     </aside>
