@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-eu^ql$7x#um6%)$0d_!aya1jf2kgr0v6zkua8ntj$&lu8p0fm$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["howtopoland.com", "howtopoland.onrender.com"]
 
