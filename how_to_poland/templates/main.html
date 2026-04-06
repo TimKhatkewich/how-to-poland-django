@@ -100,9 +100,12 @@
                 <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#bf000c] border-b-2 border-[#bf000c] pb-1 hover:opacity-100 transition-opacity duration-300" href="{% url 'main_page' %}">Strona główna</a>
                 <a class="font-['Epilogue'] font-bold tracking-tight text-sm uppercase text-[#1a1c1c] dark:text-[#f3f3f3] opacity-70 hover:opacity-100 transition-opacity duration-300" href="{% url 'initiative_list' %}">Baza Inicjatyw</a>
             </div>
-            <button class="bg-primary-container text-on-primary px-6 py-3 rounded-xl font-headline font-bold text-sm uppercase tracking-wider scale-95 active:scale-90 transition-transform">
+            <a href="{% url 'initiative_list' %}">
+                <button class="bg-primary-container text-on-primary px-6 py-3 rounded-xl font-headline font-bold text-sm uppercase tracking-wider scale-95 active:scale-90 transition-transform">
                 Zobacz możliwości
             </button>
+            </a> 
+            
         </div>
     </nav>
     <main class="pt-20">
@@ -265,9 +268,12 @@
                                 </div>
                             </div>
                         </div>
-                        <button class="mt-16 bg-primary-container text-on-primary px-12 py-6 rounded-xl font-headline font-bold text-xl uppercase tracking-tight shadow-xl hover:scale-105 transition-transform">
+                        <a href="{% url 'initiative_list' %}"> 
+                            <button class="mt-16 bg-primary-container text-on-primary px-12 py-6 rounded-xl font-headline font-bold text-xl uppercase tracking-tight shadow-xl hover:scale-105 transition-transform">
                             Zacznij eksplorację
                         </button>
+                        </a>
+                        
                     </div>
                 </div>
             </div>
