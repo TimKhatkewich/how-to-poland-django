@@ -52,56 +52,6 @@
     </form>
 </section>
 
-<!-- Featured / Trending Section (Bento Grid Style) -->
-
-<section class="mb-16">
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:h-[500px]">
-        {% for item in featured %}
-
-        <!-- Featured Card 2+ (Vertical) -->
-
-        <a
-            href="{% url 'initiative_detail' item.id %}"
-            class="relative group overflow-hidden rounded-3xl bg-surface-container-high block h-96 md:h-auto"
-        >
-            {% if item.image %}
-
-            <img
-                src="{{ item.image.url }}"
-                alt="{{ item.title }}"
-                class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-            >
-
-            {% else %}
-
-            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-tertiary-container to-secondary-container opacity-80 group-hover:scale-105 transition-transform duration-700"></div>
-            {% endif %}
-
-            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-            <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                <span class="bg-surface-container-lowest/80 text-on-surface px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest mb-2 inline-block">
-                    {{ item.category.name|default:"Inne" }}
-                </span>
-
-                <h3 class="text-on-surface group-hover:text-white font-headline font-bold text-2xl truncate">{{ item.title }}</h3>
-
-                <p class="text-on-surface-variant group-hover:text-white/80 text-sm mt-2 line-clamp-2">{{ item.content }}</p>
-            </div>
-        </a>
-
-        {% endif %}
-            {% empty %}
-
-        <p class="col-span-3 text-on-surface-variant italic">
-            Obecnie nie ma żadnych wyróżnionych inicjatyw.
-        </p>
-
-        {% endfor %}
-    </div>
-</section>
-
 <!-- Filters & Results Layout -->
 
 <div class="flex flex-col xl:flex-row gap-12">
