@@ -4,6 +4,15 @@
 <html class="light" lang="pl">
 
 <head>
+        <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-526RQCHGML"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-526RQCHGML');
+    </script>
     <meta charset="utf-8">
     </meta>
 
@@ -106,13 +115,14 @@
     </link>
 </head>
 
+
 <body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary">
     <!-- TopNavBar -->
 
     <nav
         class="fixed top-0 w-full z-50 glass-nav bg-surface/80 dark:bg-on-surface/80 shadow-[0_20px_40px_rgba(26,28,28,0.05)]">
         <div class="flex justify-between items-center h-20 px-12 w-full max-w-[1920px] mx-auto">
-            <a href="{% url 'initiative_list' %}"
+            <a href="{% url 'main_page' %}"
                 class="text-xl font-black font-headline text-primary dark:text-inverse-primary uppercase tracking-tighter">How
                 to Poland</a>
 

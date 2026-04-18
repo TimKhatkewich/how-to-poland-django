@@ -126,8 +126,8 @@
             <div class="flex flex-wrap items-center gap-4 pt-8 border-t border-outline-variant/20">
                 <button
                     id="like-btn"
+                    data-initiative-id="{{ initiative.pk }}"
                     class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline font-extrabold text-sm uppercase tracking-widest active:scale-95 transition-all flex items-center gap-2"
-                    onclick="likeInitiative({{ initiative.pk }})"
                 >
                     <span
                         class="material-symbols-outlined filled"
@@ -188,6 +188,10 @@
                 })
                 .catch(error => console.error('Error:', error));
             }
+
+            document.getElementById('like-btn').addEventListener('click', function() {
+                likeInitiative(this.dataset.initiativeId);
+            });
     </script>
 </div>
 
