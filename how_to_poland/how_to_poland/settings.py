@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-eu^ql$7x#um6%)$0d_!aya1jf2kgr0v6zkua8ntj$&lu8p0fm$
 DEBUG = False
 
 # ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ["howtopoland.com", "howtopoland.onrender.com"]
+ALLOWED_HOSTS = ["howtopoland.com", "howtopoland.onrender.com", 'localhost', '127.0.0.1']
 
 
 # Application definition
